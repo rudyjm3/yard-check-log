@@ -6,10 +6,10 @@
    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
    <meta http-equiv="Pragma" content="no-cache">
    <meta http-equiv="Expires" content="0">
-   <title>Penske Check-In (Truck Drop-Off) Form</title>
+   <title>Penske Truck Hiker Form</title>
 
    <!-- Stylesheet -->
-  <link rel="stylesheet" href="assets/css/style.css?v=1.4">
+  <link rel="stylesheet" href="assets/css/style.css?v=1.5">
   <!-- Font Awesome 6.5.2 -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 </head>
@@ -95,7 +95,17 @@
                   <input type="text" name="towing_number">
                </label>
             </div>
-         </fieldset>         
+         </fieldset>
+
+         <fieldset>
+            <legend>Notes</legend>
+            <div class="form-control">
+               <label>Damage, keys or anything the store should know:<br>
+                  <textarea name="notes" rows="3"></textarea>
+               </label>
+            </div>
+         </fieldset>
+         <p id="penske-form-message" class="penske-form-message" role="status" aria-live="polite"></p>
          <!-- Hidden field automatically set based on transaction type -->
          <input type="hidden" name="check_out_complete" id="check_out_complete" value="">
          <div class="form-control">
@@ -110,7 +120,6 @@
       function updateCheckOutStatus() {
          const type = document.getElementById('transaction_type').value;
          const checkOutInput = document.getElementById('check_out_complete');
-      
          if (type === 'pickup') {
             checkOutInput.value = 'Y';
          } else if (type === 'dropoff') {
@@ -119,6 +128,46 @@
             checkOutInput.value = '';
          }
       }
+
+      // Default the date and time to now
+      function setPenskeDefaults(form) {
+         const now = new Date();
+         const pad = n => String(n).padStart(2, '0');
+         form.date.value = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+         form.time.value = `${pad(now.getHours())}:${pad(now.getMinutes())}`;
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+         const form = document.getElementById('penske-form');
+         const message = document.getElementById('penske-form-message');
+         const submitBtn = document.getElementById('penske-submit-btn');
+         setPenskeDefaults(form);
+
+         form.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            submitBtn.disabled = true;
+            message.textContent = 'Submitting...';
+            message.className = 'penske-form-message';
+            try {
+               const fields = new FormData(form);
+               fields.append('action', 'create');
+               const response = await fetch('penske.php', { method: 'POST', body: fields });
+               const data = await response.json();
+               if (!response.ok || data.status !== 'success') {
+                  throw new Error(data.message || 'Submission failed.');
+               }
+               form.reset();
+               setPenskeDefaults(form);
+               message.textContent = data.message;
+               message.className = 'penske-form-message is-success';
+            } catch (error) {
+               message.textContent = error.message || 'Submission failed. Please try again or see a store associate.';
+               message.className = 'penske-form-message is-error';
+            } finally {
+               submitBtn.disabled = false;
+            }
+         });
+      });
       </script>
 </body>
 </html>
