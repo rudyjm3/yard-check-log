@@ -14,6 +14,7 @@ let currentSortable = null;
 let currentAlertDiscrepancies = [];
 let currentAlertMissingSubmissions = [];
 let currentInspectionAlerts = [];
+let currentOpsAlerts = []; // Penske + markdown alerts, set by operations.js
 let currentWeekYardChecks = [];
 let currentYardCheckRange = { start: null, end: null };
 let currentWeekPrintMatrix = null;
@@ -372,21 +373,23 @@ function displayWeatherData(data) {
   }
 }
 
-// 5. Fetches the weather data from the API and kicks off the display
+// 5. Fetches the weather data through get_weather.php (keeps the API key on the server)
+//    and shows the weather card only when data comes back.
 async function fetchWeatherData() {
-  const url = 'https://ai-weather-by-meteosource.p.rapidapi.com/daily?place_id=sevierville&language=en&units=us';
-  const options = {
-    method: 'GET',
-    headers: {
-      'x-rapidapi-key': '0f232f78d2msh80bdc35b786d01dp1a92dcjsn0ab324d9264b',
-      'x-rapidapi-host': 'ai-weather-by-meteosource.p.rapidapi.com'
-    }
-  };
-
+  const weatherContainer = document.getElementById('dashboard-weather-container');
+  if (!weatherContainer) return;
   try {
-    const response = await fetch(url, options);
+    const response = await fetch('get_weather.php', { cache: 'no-store' });
+    if (!response.ok) {
+      console.warn('Weather unavailable:', response.status);
+      return;
+    }
     const data = await response.json();
-    console.log(data); // For debugging
+    if (!data || !data.daily || !Array.isArray(data.daily.data)) {
+      console.warn('Weather response missing daily data');
+      return;
+    }
+    weatherContainer.style.display = '';
     displayWeatherData(data);
   } catch (error) {
     console.error('Error fetching weather data:', error);
@@ -495,6 +498,40 @@ function displayDiscrepancyAlerts(
       card.append(titleEl, descriptionEl, buttonWrapper);
       wrapper.appendChild(card);
     });
+  }
+
+  // Display Penske and markdown alerts
+  if (Array.isArray(currentOpsAlerts) && currentOpsAlerts.length) {
+    currentOpsAlerts.forEach(({ title, description, buttonLabel, onClick }) => {
+      const card = document.createElement('div');
+      card.className = 'alert-card';
+
+      const titleEl = document.createElement('p');
+      titleEl.className = 'alert-title';
+      titleEl.textContent = title;
+
+      const descriptionEl = document.createElement('p');
+      descriptionEl.className = 'alert-description';
+      descriptionEl.textContent = description;
+      card.append(titleEl, descriptionEl);
+
+      if (buttonLabel && typeof onClick === 'function') {
+        const buttonWrapper = document.createElement('div');
+        buttonWrapper.className = 'alert-button-wrapper';
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'alert-btn-inspection';
+        button.textContent = buttonLabel;
+        button.addEventListener('click', onClick);
+        buttonWrapper.appendChild(button);
+        card.appendChild(buttonWrapper);
+      }
+      wrapper.appendChild(card);
+    });
+  }
+
+  if (!wrapper.children.length) {
+    wrapper.innerHTML = "<div class='alert-card'><p class='alert-title'>All caught up</p><p class='alert-description'>No alerts right now.</p></div>";
   }
 }
 
@@ -642,15 +679,18 @@ function sideMenuCollapse() {
 }
 
 function setActiveMenuItem() {
-  const contentContainers = document.querySelectorAll('.content-section-container');
   const sideMenuItems = document.querySelectorAll('.side-menu-item');
-  sideMenuItems.forEach(item => item.classList.remove('side-menu-item-active'));
+  sideMenuItems.forEach(item => {
+    const section = document.getElementById(item.dataset.section);
+    const isVisible = section && window.getComputedStyle(section).display !== 'none';
+    item.classList.toggle('side-menu-item-active', Boolean(isVisible));
+  });
+}
 
-  contentContainers.forEach((element, index) => {
-    const displayStyle = window.getComputedStyle(element).display;
-    if (displayStyle === 'block' && sideMenuItems[index]) {
-      sideMenuItems[index].classList.add('side-menu-item-active');
-    }
+// Hide every main content section before showing one
+function hideAllSections() {
+  document.querySelectorAll('#main-content-container > .content-section-container').forEach(el => {
+    el.style.display = 'none';
   });
 }
 
@@ -662,6 +702,7 @@ function setActiveMenuItem() {
  * Show 'Submitted Yard Checks' for the current local Mondayâ†’Sunday.
  */
 function showSubmittedYardChecks() {
+  hideAllSections();
   document.getElementById('dashboard-container').style.display = 'none';
   document.getElementById('lg-equipment-yard-check-form').style.display = 'none';
   document.getElementById('pickup-truck-inspection').style.display = 'none';
@@ -939,6 +980,7 @@ function filterSubmittedYardChecks() {
 
  // Show Yard Check Form
  function showYardCheckForm() {
+  hideAllSections();
    document.getElementById('dashboard-container').style.display = 'none';
    if (currentSortable) {
      currentSortable.destroy();
@@ -2005,6 +2047,7 @@ function bindTruckInspectionForms() {
 ------------------------- */
 
 function showEquipmentManagement() {
+  hideAllSections();
   document.getElementById('dashboard-container').style.display = 'none';
   document.getElementById('lg-equipment-yard-check-form').style.display = 'none';
   document.getElementById('pickup-truck-inspection').style.display = 'none';
@@ -2344,6 +2387,7 @@ console.log(yardCheck.user_name);
 ------------------------- */
 
 function showEquipmentStats() {
+  hideAllSections();
   document.getElementById('dashboard-container').style.display = 'none';
   document.getElementById('lg-equipment-yard-check-form').style.display = 'none';
   document.getElementById('pickup-truck-inspection').style.display = 'none';
@@ -2619,7 +2663,11 @@ function saveEquipmentOrder(order) {
 // -------------------------
 
 function showDashboard() {
+  hideAllSections();
   document.getElementById('dashboard-container').style.display = 'block';
+  if (typeof loadDashboardSummary === 'function') {
+    loadDashboardSummary();
+  }
   document.getElementById('lg-equipment-yard-check-form').style.display = 'none';
   document.getElementById('pickup-truck-inspection').style.display = 'none';
   document.getElementById('equipment-management').style.display = 'none';
@@ -2643,6 +2691,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // 1. Load inspection form when nav item clicked
 function showPickupTruckInspectionForm() {
+  hideAllSections();
    document.getElementById('pickup-truck-inspection').style.display = 'block';
    document.getElementById('dashboard-container').style.display = 'none';
    document.getElementById('lg-equipment-yard-check-form').style.display = 'none';

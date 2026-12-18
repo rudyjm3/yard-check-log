@@ -9,11 +9,12 @@
   <meta http-equiv="Expires" content="0">
 
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="assets/css/style.css?v=1.4">
+  <link rel="stylesheet" href="assets/css/style.css?v=1.5">
   <!-- Font Awesome 6.5.2 -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
-  <script src="assets/js/app.js?v=1.4" defer></script>
+  <script src="assets/js/app.js?v=1.5" defer></script>
+  <script src="assets/js/operations.js?v=1.5" defer></script>
   <!-- CDN for SortableJS -->
   <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js"></script>
 
@@ -41,38 +42,57 @@
          </button>
 
          <ul class="side-menu">
-            <li class="side-menu-item" onclick="showDashboard()">
+            <li class="side-menu-item" data-section="dashboard-container" onclick="showDashboard()">
             <span class="side-menu-item-icon-wrapper" data-tooltip="Dashboard">
                <i class="fa-solid fa-house"></i>
             </span>
             <p class="side-menu-txt">Dashboard</p>
             </li>
-            <li class="side-menu-item" onclick="showYardCheckForm()">
+            <li class="side-menu-item" data-section="lg-equipment-yard-check-form" onclick="showYardCheckForm()">
                <span class="side-menu-item-icon-wrapper" data-tooltip="Yard Check">
                   <i class="fa-solid fa-clipboard-check"></i>
                </span>
                <p class="side-menu-txt">Yard Check</p>
             </li>
-            <li class="side-menu-item" onclick="showSubmittedYardChecks()">
+            <li class="side-menu-item" data-section="submitted-yard-checks" onclick="showSubmittedYardChecks()">
                <span class="side-menu-item-icon-wrapper" data-tooltip="View Submitted Yard Checks">
                   <i class="fa-regular fa-calendar-check"></i>
                </span>
                <p class="side-menu-txt">View Submitted Yard Checks</p>
             </li>
-            <li class="side-menu-item" onclick="showEquipmentStats()">
+            <li class="side-menu-item" data-section="equipment-stats" onclick="showEquipmentStats()">
                <span class="side-menu-item-icon-wrapper" data-tooltip="Large Equipment Stats">
                   <i class="fa-solid fa-chart-bar"></i>
                </span>
                <p class="side-menu-txt">Large Equipment Stats</p>
             </li>
-            <li class="side-menu-item" onclick="showPickupTruckInspectionForm()">  
+            <li class="side-menu-item" data-section="pickup-truck-inspection" onclick="showPickupTruckInspectionForm()">  
                <span class="side-menu-item-icon-wrapper" data-tooltip="Inspection Forms">
                   <i class="fa-solid fa-clipboard-list"></i>
                </span>
                <p class="side-menu-txt">Inspection Forms</p>
             </li>
 
-            <li class="side-menu-item" onclick="showEquipmentManagement()">
+            <li class="side-menu-item" data-section="penske-section" onclick="showPenske()">
+               <span class="side-menu-item-icon-wrapper" data-tooltip="Penske Check-in/out">
+                  <i class="fa-solid fa-truck"></i>
+               </span>
+               <p class="side-menu-txt">Penske Check-in/out</p>
+            </li>
+            <li class="side-menu-item" data-section="markdowns-section" onclick="showMarkdowns()">
+               <span class="side-menu-item-icon-wrapper" data-tooltip="Markdowns">
+                  <i class="fa-solid fa-tags"></i>
+               </span>
+               <p class="side-menu-txt">Markdowns</p>
+            </li>
+            <li class="side-menu-item" data-section="one-on-ones-section" onclick="showOneOnOnes()">
+               <span class="side-menu-item-icon-wrapper" data-tooltip="Weekly 1:1s">
+                  <i class="fa-solid fa-people-arrows"></i>
+               </span>
+               <p class="side-menu-txt">Weekly 1:1s</p>
+            </li>
+
+            <li class="side-menu-item" data-section="equipment-management" onclick="showEquipmentManagement()">
                <span class="side-menu-item-icon-wrapper" data-tooltip="Manage Assets">
                   <i class="fa-solid fa-gear"></i>
                </span>
@@ -92,14 +112,13 @@
                </div> 
             </section>
 
-            <!-- <section id="dashboard-weather-container" class="glassmorphism-black">
+            <section id="dashboard-weather-container" class="glassmorphism-black" style="display: none;">
                <div id="weather-header-wrapper">
-                  <p class="weather-title">Current Weather - <span class="current-weather-date-txt">April, Monday 21st, 2025</span></p>
-               </div> -->
-
-               <!-- <div class="weather-days-container"> -->
+                  <p class="weather-title">Current Weather - <span class="current-weather-date-txt"></span></p>
+               </div>
+               <div class="weather-days-container">
                   <!-- Current Weather Card -->
-                  <!-- <div class="current-weather-card glassmorphism-white">
+                  <div class="current-weather-card glassmorphism-white">
                      <p class="current-day">Today</p>
                      <div class="weather-info-wrapper">
                         <div class="weather-icon-wrapper">
@@ -107,96 +126,47 @@
                            <p class="current-temp"></p>
                            <p class="weather-description"></p>
                         </div>
-                        
                         <div class="weather-temp-wrapper">
-                        
-                           <p class="current-hi-txt">High: <span class="current-hi-temp">75°F</span></p>
-                           <p class="current-lo-txt">Low: <span class="current-lo-temp">65°F</span></p>
+                           <p class="current-hi-txt">High: <span class="current-hi-temp"></span></p>
+                           <p class="current-lo-txt">Low: <span class="current-lo-temp"></span></p>
                         </div>
                         <p class="weather-summary"></p>
                      </div>
-                  </div> -->
-                  <!-- Upcoming Weather Days -->
-                  <!-- <div class="weather-days-wrapper"> -->
-                     <!-- JavaScript will dynamically populate these -->
-                  <!-- </div>
-               </div> 
-            </section> -->
+                  </div>
+                  <!-- Upcoming Weather Days (populated by JavaScript) -->
+                  <div class="weather-days-wrapper"></div>
+               </div>
+            </section>
 
-            
             <section id="main-dashboard-content-container" class="glassmorphism-black">
                <div class="dashboard-col-1-wrapper">
                   <div class="btn-wrapper">
                      <button onclick="showYardCheckForm()">Start a Yardcheck</button>
                      <button onclick="showSubmittedYardChecks()">Edit a Yardcheck</button>
+                     <button onclick="showMarkdowns({ openForm: true })">Log a Markdown</button>
                   </div>
-                  <div class="btn-wrapper" style="display: none;">
-                     <button>Associate confirm Penske Check-in/out</button
-                     <button>Penske Hiker Check-in</button>
-                     <button>Associate confirm Penske Check-in/out</button>   
-                  </div>     
+                  <div class="btn-wrapper">
+                     <button onclick="window.open('penske_form.html', '_blank')">Penske Hiker Check-in</button>
+                     <button onclick="showPenske()">Confirm Penske Check-in/out</button>
+                     <button onclick="showOneOnOnes()">Weekly 1:1s</button>
+                  </div>
                </div>
 
                <div class="dashboard-col-2-wrapper">
                   <p class="popular-le-title">Popular LE This Week</p>
-                  <div class="popular-le-card-wrapper">
-                     <div class="popular-le-card">
-                        <div class="le-img-wrapper">
-                           <img src="" alt="">
-                        </div>
-                        <div class="le-info-wrapper">
-                           <p class="le-name">LE Name</p>
-                           <p class="le-days-rented">6</p>
-                        </div>
-                     </div>
-                     <div class="popular-le-card">
-                        <div class="le-img-wrapper">
-                           <img src="" alt="">
-                        </div>
-                        <div class="le-info-wrapper">
-                           <p class="le-name">LE Name</p>
-                           <p class="le-days-rented">6</p>
-                        </div>
-                     </div>
-                     <div class="popular-le-card">
-                        <div class="le-img-wrapper">
-                           <img src="" alt="">
-                        </div>
-                        <div class="le-info-wrapper">
-                           <p class="le-name">LE Name</p>
-                           <p class="le-days-rented">6</p>
-                        </div>
-                     </div>
+                  <div id="popular-le-card-wrapper" class="popular-le-card-wrapper">
+                     <p class="popular-le-empty">Loading this week's rentals...</p>
                   </div>
                </div>
             </section>
+
             <section id="alerts-container" class="glassmorphism-black">
                <div class="alerts-header-wrapper">
-                  <h3>Alerts</h3> 
+                  <h3>Alerts</h3>
                </div>
                <div class="alerts-card-wrapper">
-                  <div class="alert-card">
-                     <p class="alert-title">Penske Hiker</p>
-                     <p class="alert-description">There are <span>3</span> Penske hiker submissions to confirm.</p>
-                  </div>
-                  <div class="alert-card">
-                     <p class="alert-title">Maintenance Alert</p>
-                     <p class="alert-description">Monthly Pickup Maintenance Inspection Due</p>
-                  </div>
-                  <div class="alert-card">
-                     <p class="alert-title">Rental Markdown</p>
-                     <p class="alert-description">There are <span>5</span> markdown submissions to review.</p>
-                  </div>
-                  <div class="alert-card">
-                     <p class="alert-title">Yard Checks</p>
-                     <p class="alert-description">There are <span>2</span> missing yard check submissions.</p> 
-                     <div class="alert-button-wrapper">
-                        <button class="alert-btn-yardcheck" onclick="showSubmittedYardChecks()">View submitted yardchecks</button>
-                     </div>
-                  </div>
-
+                  <!-- Alerts are populated by JavaScript -->
                </div>
-
             </section>
 
             <!-- End Main Dashboard Section -->     
@@ -688,6 +658,278 @@
             </div>
          </div>
       
+         <!-- Penske Check-in/out Section -->
+         <div id="penske-section" class="content-section-container ops-section" style="display: none;">
+            <h2>Penske Check-in/out</h2>
+            <p class="ops-lede">Hikers log truck drop-offs and pick-ups on the Penske hiker form. Check the truck, then confirm the submission here.</p>
+            <div class="ops-toolbar">
+               <label for="penske-filter-status">Show
+                  <select id="penske-filter-status">
+                     <option value="pending">Waiting for confirmation</option>
+                     <option value="confirmed">Confirmed</option>
+                     <option value="all">All submissions</option>
+                  </select>
+               </label>
+               <button type="button" onclick="window.open('penske_form.html', '_blank')">Open Hiker Form</button>
+            </div>
+            <div id="penske-list" class="ops-list">
+               <p class="ops-empty">Loading Penske submissions...</p>
+            </div>
+         </div>
+         <!-- End Penske Check-in/out Section -->
+
+         <!-- Markdowns Section -->
+         <div id="markdowns-section" class="content-section-container ops-section" style="display: none;">
+            <h2>Rental Markdowns</h2>
+            <p class="ops-lede">Associates log every markdown given on a rental agreement. Each week, review them to confirm they were valid and spot training opportunities.</p>
+
+            <div class="ops-toolbar">
+               <button type="button" id="markdown-log-toggle">Log a Markdown</button>
+            </div>
+
+            <form id="markdown-form" class="ops-form glassmorphism-white" style="display: none;">
+               <div class="form-header">
+                  <h3 id="markdown-form-title">Log a Markdown</h3>
+               </div>
+               <input type="hidden" name="id" value="">
+               <div class="ops-form-grid">
+                  <div class="form-control">
+                     <label for="markdown-date">Date of markdown</label>
+                     <input type="date" id="markdown-date" name="markdown_date" required>
+                  </div>
+                  <div class="form-control">
+                     <label for="markdown-ra">Rental agreement #</label>
+                     <input type="text" id="markdown-ra" name="rental_agreement_number" required>
+                  </div>
+                  <div class="form-control">
+                     <label for="markdown-associate">Associate name</label>
+                     <input type="text" id="markdown-associate" name="associate_name" list="associate-names" autocomplete="off" required>
+                  </div>
+                  <div class="form-control">
+                     <label for="markdown-amount">Markdown amount ($)</label>
+                     <input type="number" id="markdown-amount" name="amount" min="0.01" step="0.01" required>
+                  </div>
+                  <div class="form-control">
+                     <label for="markdown-reason">Reason</label>
+                     <select id="markdown-reason" name="reason_category" required>
+                        <option value="">Select a reason</option>
+                     </select>
+                  </div>
+                  <div class="form-control ops-form-wide">
+                     <label for="markdown-details">Details (what happened?)</label>
+                     <textarea id="markdown-details" name="reason_details" rows="3"></textarea>
+                  </div>
+               </div>
+               <div class="button-wrapper">
+                  <button type="submit">Save Markdown</button>
+                  <button type="button" id="markdown-form-cancel">Cancel</button>
+               </div>
+            </form>
+
+            <div class="ops-review-header">
+               <h3>Weekly Review</h3>
+               <div class="week-range-bar">
+                  <div id="markdown-week-label" class="week-range-label"></div>
+                  <button type="button" id="markdown-prev-week">Previous Week</button>
+                  <button type="button" id="markdown-next-week">Next Week</button>
+                  <button type="button" id="markdown-print-week">Print Week</button>
+               </div>
+               <div class="ops-toolbar">
+                  <label for="markdown-filter-associate">Associate
+                     <select id="markdown-filter-associate"><option value="">All associates</option></select>
+                  </label>
+                  <label for="markdown-filter-status">Review status
+                     <select id="markdown-filter-status">
+                        <option value="">All</option>
+                        <option value="pending">Needs review</option>
+                        <option value="valid">Valid</option>
+                        <option value="invalid">Not valid</option>
+                     </select>
+                  </label>
+               </div>
+            </div>
+            <div id="markdown-summary" class="ops-summary"></div>
+            <div id="markdown-list" class="ops-list"></div>
+         </div>
+         <!-- End Markdowns Section -->
+
+         <!-- Weekly 1:1 Section -->
+         <div id="one-on-ones-section" class="content-section-container ops-section" style="display: none;">
+            <h2>Weekly 1:1s</h2>
+            <p class="ops-lede">Review each associate's metrics and the department's numbers together. Markdown totals fill in automatically from the markdown log.</p>
+
+            <div class="ops-toolbar">
+               <button type="button" id="one-on-one-new-btn">Start a New 1:1</button>
+               <label for="one-on-one-filter-associate">Associate
+                  <select id="one-on-one-filter-associate"><option value="">All associates</option></select>
+               </label>
+            </div>
+            <div id="one-on-one-list" class="ops-list"></div>
+
+            <form id="one-on-one-form" class="ops-form glassmorphism-white" style="display: none;">
+               <div class="form-header">
+                  <h3 id="one-on-one-form-title">Rental Associate Weekly 1:1</h3>
+               </div>
+               <input type="hidden" name="id" value="">
+
+               <fieldset>
+                  <legend>General Information</legend>
+                  <div class="ops-form-grid">
+                     <div class="form-control">
+                        <label for="ooo-meeting-date">Date of 1:1</label>
+                        <input type="date" id="ooo-meeting-date" name="meeting_date" required>
+                     </div>
+                     <div class="form-control">
+                        <label for="ooo-week-start">Week start (Mon)</label>
+                        <input type="date" id="ooo-week-start" name="week_start" required>
+                     </div>
+                     <div class="form-control">
+                        <label for="ooo-week-end">Week end (Sun)</label>
+                        <input type="date" id="ooo-week-end" name="week_end" required>
+                     </div>
+                     <div class="form-control">
+                        <label for="ooo-ds-name">DS name</label>
+                        <input type="text" id="ooo-ds-name" name="ds_name">
+                     </div>
+                     <div class="form-control">
+                        <label for="ooo-associate">Associate name</label>
+                        <input type="text" id="ooo-associate" name="associate_name" list="associate-names" autocomplete="off" required>
+                     </div>
+                  </div>
+               </fieldset>
+
+               <fieldset>
+                  <legend>Markdowns This Week (from the markdown log)</legend>
+                  <div id="ooo-markdown-metrics" class="ops-summary">
+                     <p class="ops-empty">Enter the associate and week to load markdown totals.</p>
+                  </div>
+               </fieldset>
+
+               <div id="ooo-previous" class="ooo-previous" style="display: none;"></div>
+
+               <fieldset>
+                  <legend>Sales Summary</legend>
+                  <div class="ops-form-grid">
+                     <div class="form-control">
+                        <label for="ooo-sales-plan">D78 sales plan for the week ($)</label>
+                        <input type="number" step="0.01" id="ooo-sales-plan" name="sales_plan">
+                     </div>
+                     <div class="form-control">
+                        <label for="ooo-actual-sales">Actual sales for the week ($)</label>
+                        <input type="number" step="0.01" id="ooo-actual-sales" name="actual_sales">
+                     </div>
+                     <div class="form-control">
+                        <label>Difference</label>
+                        <output id="ooo-sales-difference">$0.00</output>
+                     </div>
+                  </div>
+               </fieldset>
+
+               <fieldset>
+                  <legend>Rental Center Metrics</legend>
+                  <div class="ops-form-grid">
+                     <div class="form-control">
+                        <label for="ooo-avf">Staffing: AvF %</label>
+                        <input type="text" id="ooo-avf" name="avf">
+                     </div>
+                     <div class="form-control">
+                        <label for="ooo-contracts-created">Contracts created</label>
+                        <input type="number" id="ooo-contracts-created" name="contracts_created">
+                     </div>
+                     <div class="form-control">
+                        <label for="ooo-contracts-closed">Contracts closed out</label>
+                        <input type="number" id="ooo-contracts-closed" name="contracts_closed">
+                     </div>
+                     <div class="form-control">
+                        <label for="ooo-dp-store">Damage protection % (store) <small>Goal 85%</small></label>
+                        <input type="text" id="ooo-dp-store" name="dp_store" data-goal-min="85">
+                     </div>
+                     <div class="form-control">
+                        <label for="ooo-dp-associate">Damage protection % (associate) <small>Goal 85%</small></label>
+                        <input type="text" id="ooo-dp-associate" name="dp_associate" data-goal-min="85">
+                     </div>
+                     <div class="form-control">
+                        <label for="ooo-voc">Tool Rental VOC - LTRA % <small>Goal 85%</small></label>
+                        <input type="text" id="ooo-voc" name="voc_ltra" data-goal-min="85">
+                     </div>
+                     <div class="form-control">
+                        <label for="ooo-get">Rental GET % <small>Goal 85%</small></label>
+                        <input type="text" id="ooo-get" name="rental_get" data-goal-min="85">
+                     </div>
+                     <div class="form-control">
+                        <label for="ooo-ropis">ROPIS prep % <small>Goal 85%</small></label>
+                        <input type="text" id="ooo-ropis" name="ropis" data-goal-min="85">
+                     </div>
+                     <div class="form-control">
+                        <label for="ooo-markdowns-pct">Total markdowns % <small>Goal 3% or less</small></label>
+                        <input type="text" id="ooo-markdowns-pct" name="markdowns_pct" data-goal-max="3">
+                     </div>
+                  </div>
+               </fieldset>
+
+               <fieldset>
+                  <legend>Contract Activity</legend>
+                  <div class="ops-form-grid">
+                     <div class="form-control">
+                        <label for="ooo-critical-down">Critical down tools w/o parts on order (techs)</label>
+                        <input type="text" id="ooo-critical-down" name="critical_down">
+                     </div>
+                     <div class="form-control">
+                        <label for="ooo-tech-activity">Tool techs contract activity % <small>Goal under 15%</small></label>
+                        <input type="text" id="ooo-tech-activity" name="tech_contract_activity" data-goal-max="15">
+                     </div>
+                  </div>
+               </fieldset>
+
+               <fieldset>
+                  <legend>Opportunities and Action Plan</legend>
+                  <p class="ops-hint">Find the top opportunities for the Rental Center and the associate from the metrics above, then plan how to educate (know) and develop (grow) the associate.</p>
+                  <div class="form-control">
+                     <label for="ooo-rc-opps">Rental Center opportunities (Find)</label>
+                     <textarea id="ooo-rc-opps" name="rc_opportunities" rows="3"></textarea>
+                  </div>
+                  <div class="form-control">
+                     <label for="ooo-rc-actions">Know &amp; Grow actions (Rental Center)</label>
+                     <textarea id="ooo-rc-actions" name="rc_actions" rows="3"></textarea>
+                  </div>
+                  <div class="form-control">
+                     <label for="ooo-assoc-opps">Associate opportunities (Find)</label>
+                     <textarea id="ooo-assoc-opps" name="associate_opportunities" rows="3"></textarea>
+                  </div>
+                  <div class="form-control">
+                     <label for="ooo-assoc-actions">Know &amp; Grow actions (Associate)</label>
+                     <textarea id="ooo-assoc-actions" name="associate_actions" rows="3"></textarea>
+                  </div>
+               </fieldset>
+
+               <fieldset>
+                  <legend>Discussion Points</legend>
+                  <div class="form-control">
+                     <label for="ooo-roadblocks">Any roadblocks keeping the associate from meeting Rental Center metrics or doing their job?</label>
+                     <textarea id="ooo-roadblocks" name="roadblocks" rows="3"></textarea>
+                  </div>
+                  <div class="form-control">
+                     <label for="ooo-resources">What resources does the associate need to grow and drive success?</label>
+                     <textarea id="ooo-resources" name="resources" rows="3"></textarea>
+                  </div>
+                  <div class="form-control">
+                     <label for="ooo-strengths">What strengths of the associate can be celebrated?</label>
+                     <textarea id="ooo-strengths" name="strengths" rows="3"></textarea>
+                  </div>
+               </fieldset>
+
+               <div class="button-wrapper">
+                  <button type="submit">Save 1:1</button>
+                  <button type="button" id="one-on-one-print-btn">Print</button>
+                  <button type="button" id="one-on-one-cancel-btn">Close</button>
+               </div>
+            </form>
+         </div>
+         <!-- End Weekly 1:1 Section -->
+
+         <datalist id="associate-names"></datalist>
+         <div id="ops-toast" class="ops-toast" role="status" aria-live="polite"></div>
+      
          <!-- Equipment Management Section -->
          <div id="equipment-management" class="content-section-container" style="display: none; position: relative;">
             <h2>Manage Equipment</h2>
@@ -787,7 +1029,7 @@
   <footer>
     <div class="footer-wrapper">
       <div class="footer-col">
-        <p class="site-version-text">v3.9.15</p>
+        <p class="site-version-text">v3.10.0</p>
       </div>
       <div class="footer-col">
         <p class="site-author-text">Designed by: Rudy Mims</p>

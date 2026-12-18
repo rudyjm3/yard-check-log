@@ -2594,3 +2594,413 @@ footer {
 
 
 
+
+/* =========================================================
+   POPULAR LE CARDS (dashboard)
+========================================================= */
+.dashboard-col-2-wrapper {
+   width: 100%;
+}
+.popular-le-title {
+   color: var(--brand-color-green);
+   font-weight: 600;
+   font-size: 1.1rem;
+   margin-bottom: 10px;
+}
+.popular-le-card-wrapper {
+   display: grid;
+   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+   gap: 12px;
+}
+.popular-le-card {
+   display: flex;
+   align-items: center;
+   gap: 12px;
+   padding: 10px;
+   border-radius: 6px;
+   background-color: var(--main-white-color);
+}
+.le-img-wrapper {
+   flex: 0 0 64px;
+   height: 64px;
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   border-radius: 6px;
+   background-color: var(--light-grey-color1);
+   overflow: hidden;
+   color: var(--brand-color-mid-green);
+   font-size: 1.8rem;
+}
+.le-img-wrapper img {
+   width: 100%;
+   height: 100%;
+   object-fit: cover;
+}
+.le-info-wrapper .le-name {
+   font-weight: 600;
+   color: var(--main-black-color);
+}
+.le-info-wrapper .le-unit {
+   font-size: 0.85rem;
+   color: var(--info-txt-color);
+}
+.le-info-wrapper .le-days-rented span {
+   font-weight: 700;
+   color: var(--brand-color-mid-green);
+}
+.popular-le-empty {
+   color: var(--light-grey-color1);
+}
+
+/* =========================================================
+   OPERATIONS SECTIONS: Penske, Markdowns, Weekly 1:1s
+========================================================= */
+.ops-section {
+   width: 80%;
+   background-color: var(--main-white-color);
+   padding: 20px;
+   border-radius: 4px;
+   border: 1px solid var(--light-grey-color1);
+   box-shadow: rgba(167, 167, 167, 0.75) 0px 5px 10px -1px;
+}
+.ops-lede,
+.ops-hint {
+   color: var(--info-txt-color);
+   margin-bottom: 15px;
+}
+.ops-toolbar {
+   display: flex;
+   flex-wrap: wrap;
+   align-items: flex-end;
+   gap: 15px;
+   margin: 10px 0 15px;
+}
+.ops-toolbar label {
+   display: flex;
+   flex-direction: column;
+   gap: 6px;
+   font-weight: 600;
+   color: var(--secondary-black-color);
+}
+.ops-toolbar select {
+   min-width: 200px;
+   height: 40px;
+   padding: 6px 10px;
+   border: 1px solid var(--light-grey-color2);
+   border-radius: 6px;
+}
+.ops-toolbar > button {
+   width: auto;
+   height: 40px;
+   padding: 0 18px;
+   border-radius: 4px;
+}
+.ops-review-header {
+   margin-top: 25px;
+}
+.ops-review-header h3 {
+   color: var(--brand-color-green);
+   margin-bottom: 10px;
+}
+
+/* Forms */
+.ops-form {
+   margin: 15px 0 25px;
+   padding: 15px;
+   border: 1px solid var(--light-grey-color1);
+   border-radius: 8px;
+   background-color: var(--light-grey-color1);
+}
+.ops-form .form-header {
+   border-radius: 6px;
+}
+.ops-form fieldset {
+   margin-top: 18px;
+   padding: 10px 0;
+   border: 1px solid var(--light-grey-color2);
+   border-radius: 6px;
+   background-color: var(--main-white-color);
+}
+.ops-form legend {
+   font-weight: 600;
+   padding: 0 10px;
+   margin-left: 10px;
+   color: var(--secondary-black-color);
+}
+.ops-form fieldset .ops-hint {
+   padding: 0 20px;
+}
+.ops-form-grid {
+   display: grid;
+   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+.ops-form-wide {
+   grid-column: 1 / -1;
+}
+.ops-form textarea {
+   width: 100%;
+   padding: 8px;
+   border-radius: 4px;
+   border: 1px solid var(--light-grey-color2);
+   font-family: inherit;
+   font-size: 1rem;
+   box-sizing: border-box;
+   resize: vertical;
+}
+.ops-form .form-control small {
+   color: var(--info-txt-color);
+   font-weight: normal;
+}
+.ops-form output {
+   display: block;
+   width: 100%;
+   height: 40px;
+   line-height: 40px;
+   padding: 0 8px;
+   border-radius: 4px;
+   font-weight: 600;
+}
+.ops-form .button-wrapper {
+   padding: 0 20px;
+}
+.form-control input.goal-met,
+.ops-form output.goal-met {
+   background-color: #d4edda;
+   border-color: #28a745;
+}
+.form-control input.goal-missed,
+.ops-form output.goal-missed {
+   background-color: #f8d7da;
+   border-color: #dc3545;
+}
+
+/* Cards and lists */
+.ops-list {
+   display: flex;
+   flex-direction: column;
+   gap: 14px;
+   margin-top: 10px;
+}
+.ops-empty {
+   color: var(--info-txt-color);
+   padding: 10px 0;
+}
+.ops-card {
+   padding: 14px 16px;
+   border: 1px solid var(--light-grey-color1);
+   border-left: 5px solid var(--brand-color-green);
+   border-radius: 6px;
+   background-color: var(--main-white-color);
+   box-shadow: 0 3px 8px -2px rgba(167, 167, 167, 0.5);
+}
+.ops-card.is-pending {
+   border-left-color: #e0a100;
+}
+.ops-card-header {
+   display: flex;
+   flex-wrap: wrap;
+   justify-content: space-between;
+   align-items: center;
+   gap: 10px;
+   margin-bottom: 8px;
+}
+.ops-card-title {
+   font-weight: 600;
+   font-size: 1.05rem;
+   color: var(--main-black-color);
+}
+.ops-card-title i {
+   color: var(--brand-color-mid-green);
+   margin-right: 4px;
+}
+.ops-card-meta {
+   color: var(--info-txt-color);
+   font-size: 0.9rem;
+}
+.ops-card-grid {
+   display: grid;
+   grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+   gap: 6px 16px;
+}
+.ops-card-grid p span {
+   display: block;
+   font-size: 0.8rem;
+   text-transform: uppercase;
+   letter-spacing: 0.4px;
+   color: var(--info-txt-color);
+}
+.ops-card-notes {
+   margin-top: 8px;
+   padding: 8px 10px;
+   border-radius: 4px;
+   background-color: var(--light-grey-color1);
+   white-space: pre-wrap;
+}
+.ops-badge {
+   display: inline-block;
+   padding: 3px 10px;
+   border-radius: 999px;
+   font-size: 0.8rem;
+   font-weight: 600;
+}
+.badge-pending { background-color: #fff3cd; color: #8a6100; }
+.badge-valid { background-color: #d4edda; color: #1e6b32; }
+.badge-invalid { background-color: #f8d7da; color: #8c1c26; }
+
+.ops-inline-form {
+   display: flex;
+   flex-wrap: wrap;
+   align-items: flex-end;
+   gap: 10px;
+   margin-top: 12px;
+}
+.ops-inline-form label {
+   display: flex;
+   flex-direction: column;
+   gap: 4px;
+   font-size: 0.85rem;
+   font-weight: 600;
+   color: var(--secondary-black-color);
+}
+.ops-inline-form input,
+.ops-inline-form select {
+   height: 38px;
+   padding: 6px 10px;
+   border: 1px solid var(--light-grey-color2);
+   border-radius: 4px;
+}
+.ops-inline-form input[type="text"] {
+   flex: 1 1 180px;
+}
+.ops-inline-form button {
+   width: auto;
+   height: 38px;
+   padding: 0 16px;
+   border-radius: 4px;
+}
+button.ops-btn-danger {
+   background-color: var(--button-red-color);
+}
+button.ops-btn-danger:hover {
+   background-color: #d14b4b;
+}
+
+/* Summary stats */
+.ops-summary {
+   margin: 10px 0;
+}
+.ops-stat-row {
+   display: grid;
+   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+   gap: 12px;
+   padding: 0 10px;
+}
+.ops-stat {
+   padding: 12px;
+   border-radius: 6px;
+   background-color: var(--light-grey-color1);
+}
+.ops-stat-value {
+   font-size: 1.4rem;
+   font-weight: 700;
+   color: var(--brand-color-mid-green);
+}
+.ops-stat-value small {
+   font-size: 0.85rem;
+   color: var(--info-txt-color);
+}
+.ops-stat-label {
+   font-size: 0.85rem;
+   font-weight: 600;
+   color: var(--secondary-black-color);
+}
+.ops-summary .ops-card-meta {
+   padding: 8px 10px 0;
+}
+.ops-summary-columns {
+   display: flex;
+   flex-wrap: wrap;
+   gap: 20px;
+   margin-top: 15px;
+}
+.ops-table {
+   flex: 2 1 380px;
+   border-collapse: collapse;
+}
+.ops-table th,
+.ops-table td {
+   padding: 8px 10px;
+   border-bottom: 1px solid var(--light-grey-color1);
+   text-align: left;
+}
+.ops-table th {
+   font-size: 0.85rem;
+   color: var(--info-txt-color);
+}
+.ops-issue-list {
+   flex: 1 1 220px;
+}
+.ops-issue-list ul {
+   margin-top: 6px;
+   padding-left: 18px;
+   list-style: disc;
+}
+.ooo-previous {
+   margin-top: 18px;
+   padding: 12px 16px;
+   border-left: 4px solid var(--hover-blue-color);
+   border-radius: 6px;
+   background-color: #eef6fd;
+}
+.ooo-previous p {
+   margin-top: 4px;
+}
+
+/* Toast */
+.ops-toast {
+   position: fixed;
+   right: 20px;
+   bottom: 20px;
+   max-width: 360px;
+   padding: 12px 18px;
+   border-radius: 6px;
+   background-color: var(--brand-color-mid-green);
+   color: var(--main-white-color);
+   font-weight: 600;
+   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+   opacity: 0;
+   transform: translateY(10px);
+   pointer-events: none;
+   transition: opacity 0.2s ease, transform 0.2s ease;
+   z-index: 1000;
+}
+.ops-toast.show {
+   opacity: 1;
+   transform: translateY(0);
+}
+.ops-toast.is-error {
+   background-color: var(--button-red-color);
+}
+
+/* Penske hiker form message */
+.penske-form-message {
+   min-height: 1.2em;
+   padding: 0 20px;
+   font-weight: 600;
+}
+.penske-form-message.is-success { color: var(--brand-color-light-green); }
+.penske-form-message.is-error { color: #ff8a8a; }
+#penske-form textarea {
+   width: 100%;
+   padding: 8px;
+   border-radius: 4px;
+   box-sizing: border-box;
+   font-family: inherit;
+}
+
+@media (max-width: 900px) {
+   .ops-section {
+      width: 100%;
+   }
+}
