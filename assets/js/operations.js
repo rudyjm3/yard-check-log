@@ -53,6 +53,13 @@ function getWeekRangeFromOffset(offsetWeeks = 0) {
   return { start: formatAsYyyyMmDd(monday), end: formatAsYyyyMmDd(sunday) };
 }
 
+// Whole weeks between the current week and the week containing isoDate
+function weekOffsetForDate(isoDate) {
+  const target = weekRangeForDate(isoDate);
+  const current = getWeekRangeFromOffset(0);
+  return Math.round((new Date(`${target.start}T00:00:00`) - new Date(`${current.start}T00:00:00`)) / (7 * 86400000));
+}
+
 function weekRangeForDate(isoDate) {
   const date = new Date(`${isoDate}T00:00:00`);
   if (Number.isNaN(date.getTime())) return getWeekRangeFromOffset(0);
@@ -171,7 +178,7 @@ async function loadDashboardSummary() {
         title: 'Rental Markdown',
         description: `There ${data.pending_markdowns === 1 ? 'is 1 markdown' : `are ${data.pending_markdowns} markdowns`} to review.`,
         buttonLabel: 'Review Markdowns',
-        onClick: () => showMarkdowns({ status: 'pending' }),
+        onClick: () => showMarkdowns({ status: 'pending', associate: '', weekOf: data.oldest_pending_markdown_date }),
       });
     }
     displayDiscrepancyAlerts();
@@ -305,6 +312,12 @@ function showMarkdowns(options = {}) {
   showOpsSection('markdowns-section');
   if (options.status !== undefined) {
     document.getElementById('markdown-filter-status').value = options.status;
+  }
+  if (options.associate !== undefined) {
+    document.getElementById('markdown-filter-associate').value = options.associate;
+  }
+  if (options.weekOf) {
+    markdownWeekOffset = weekOffsetForDate(options.weekOf);
   }
   if (options.openForm) {
     openMarkdownForm();
@@ -445,7 +458,21 @@ function closeMarkdownForm() {
 
 function printMarkdownWeek() {
   if (!markdownLastData) return;
-  const { start, end, department: dept = {} } = markdownLastData;
+  const { start, end } = markdownLastData;
+  // Totals from the rows being printed, so they match the table when a filter is on
+  const totals = markdownRows.reduce((acc, row) => {
+    acc.count += 1;
+    acc.total += Number(row.amount || 0);
+    if (row.review_status === 'invalid') acc.invalid += 1;
+    if (row.training_issue && row.training_issue !== 'none') acc.training += 1;
+    return acc;
+  }, { count: 0, total: 0, invalid: 0, training: 0 });
+  const associateFilter = document.getElementById('markdown-filter-associate').value;
+  const statusSelect = document.getElementById('markdown-filter-status');
+  const filters = [
+    associateFilter ? `Associate: ${associateFilter}` : '',
+    statusSelect.value ? `Status: ${statusSelect.options[statusSelect.selectedIndex].text}` : '',
+  ].filter(Boolean).join(' &middot; ');
   const rows = markdownRows.map(row => `
     <tr>
       <td>${escapeHtml(row.markdown_date)}</td>
@@ -458,7 +485,8 @@ function printMarkdownWeek() {
     </tr>`).join('');
   openPrintWindow('Markdown Review', `
     <h1>Rental Markdown Review</h1>
-    <p class="meta">${escapeHtml(formatWeekRangeLabel(start, end))} &middot; ${dept.count || 0} markdowns &middot; ${formatMoney(dept.total)} total &middot; ${dept.invalid || 0} not valid &middot; ${dept.training_flags || 0} training issues</p>
+    <p class="meta">${escapeHtml(formatWeekRangeLabel(start, end))}${filters ? ` &middot; Filtered by ${escapeHtml(filters).replace(/&amp;middot;/g, '&middot;')}` : ' &middot; All associates'}</p>
+    <p class="meta">${totals.count} markdowns &middot; ${formatMoney(totals.total)} total &middot; ${totals.invalid} not valid &middot; ${totals.training} training issues</p>
     <table>
       <thead><tr><th>Date</th><th>RA #</th><th>Associate</th><th>Reason</th><th>Amount</th><th>Review</th><th>Training / Notes</th></tr></thead>
       <tbody>${rows || '<tr><td colspan="7">No markdowns this week.</td></tr>'}</tbody>
@@ -479,9 +507,7 @@ function bindMarkdowns() {
       const data = await postData('markdowns.php', fields);
       showOpsToast(data.message);
       // Jump to the week the markdown belongs to so it shows in the list
-      const saved = weekRangeForDate(form.markdown_date.value);
-      const current = getWeekRangeFromOffset(0);
-      markdownWeekOffset = Math.round((new Date(`${saved.start}T00:00:00`) - new Date(`${current.start}T00:00:00`)) / (7 * 86400000));
+      markdownWeekOffset = weekOffsetForDate(form.markdown_date.value);
       closeMarkdownForm();
       loadMarkdowns();
       loadDashboardSummary();
@@ -544,6 +570,7 @@ function bindMarkdowns() {
 let oneOnOneRows = [];
 let oneOnOneMetrics = null;
 let oneOnOneMetricsTimer = null;
+let oneOnOneMetricsRequestId = 0;
 
 function showOneOnOnes() {
   showOpsSection('one-on-ones-section');
@@ -618,11 +645,16 @@ async function loadOneOnOneMetrics() {
   const start = form.week_start.value;
   const end = form.week_end.value;
   if (!start || !end) return;
+  const requestId = ++oneOnOneMetricsRequestId;
   try {
-    oneOnOneMetrics = await fetchJson(`one_on_ones.php?${new URLSearchParams({ metrics: 1, associate, start, end })}`);
+    const data = await fetchJson(`one_on_ones.php?${new URLSearchParams({ metrics: 1, associate, start, end })}`);
+    // A newer request was started (associate or week changed); ignore this one
+    if (requestId !== oneOnOneMetricsRequestId) return;
+    oneOnOneMetrics = data;
     renderOneOnOneMetrics();
     renderPreviousOneOnOne();
   } catch (error) {
+    if (requestId !== oneOnOneMetricsRequestId) return;
     document.getElementById('ooo-markdown-metrics').innerHTML = `<p class="ops-empty">Unable to load markdown totals: ${escapeHtml(error.message)}</p>`;
   }
 }
@@ -675,6 +707,7 @@ function openOneOnOneForm(row = null) {
   form.reset();
   form.querySelectorAll('.goal-met, .goal-missed').forEach(el => el.classList.remove('goal-met', 'goal-missed'));
   oneOnOneMetrics = null;
+  oneOnOneMetricsRequestId += 1; // drop any response still in flight for the previous form
   document.getElementById('ooo-markdown-metrics').innerHTML = '<p class="ops-empty">Loading markdown totals...</p>';
   form.elements.id.value = row ? row.id : '';
   document.getElementById('one-on-one-form-title').textContent = row ? `Weekly 1:1 with ${row.associate_name}` : 'New Weekly 1:1';

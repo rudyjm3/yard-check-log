@@ -31,6 +31,7 @@ try {
 
     $pendingPenske = (int) $conn->query("SELECT COUNT(*) FROM penske_transactions WHERE status = 'pending'")->fetchColumn();
     $pendingMarkdowns = (int) $conn->query("SELECT COUNT(*) FROM markdowns WHERE review_status = 'pending'")->fetchColumn();
+    $oldestPendingMarkdown = $conn->query("SELECT MIN(markdown_date) FROM markdowns WHERE review_status = 'pending'")->fetchColumn() ?: null;
 
     jsonResponse([
         'status' => 'success',
@@ -39,6 +40,7 @@ try {
         'popular_equipment' => $popular,
         'pending_penske' => $pendingPenske,
         'pending_markdowns' => $pendingMarkdowns,
+        'oldest_pending_markdown_date' => $oldestPendingMarkdown,
     ]);
 } catch (Throwable $e) {
     jsonError('Server error: ' . $e->getMessage(), 500);
